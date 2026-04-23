@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shop</title>
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<p th:text="${message}"></p>
+
+<table border="1">
+    <tr>
+        <th>Tên</th>
+        <th>Tồn kho</th>
+        <th>Mua</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.stock}"></td>
+        <td>
+            <form action="/buy" method="post">
+                <input type="hidden" name="productId" th:value="${p.id}">
+                <input type="number" name="quantity" value="1">
+                <button>Mua ngay</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
